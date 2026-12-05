@@ -1,0 +1,43 @@
+# Angular / Node
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+**/.angular/
+**/out-tsc/
+**/.tsupgrader/
+**/*.class
+**/*.jar
+**/*.war
+npm-debug.log*
+yarn-error.log*
+
+# Java / Maven
+**/target/
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Local credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+**/.npmrc
+!**/.npmrc.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
