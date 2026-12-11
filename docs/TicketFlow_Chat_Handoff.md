@@ -8,8 +8,8 @@ This document summarizes the project context, user-provided goals, technical dec
 - **Repository:** [sukrut5793/ticketflow](https://github.com/sukrut5793/ticketflow)
 - **Local workspace:** `C:\Users\sukru\OneDrive\Desktop\resume-projects\ticketflow`
 - **Current branch:** `release1`, tracking `origin/release1`
-- **Current HEAD:** `dd4e769` - `chore: update Angular dependencies to version 22 and adjust configurations`
-- **Working tree:** Clean at the time this handoff was prepared.
+- **Current HEAD:** `0486b5c` - `docs: add comprehensive project handoff document summarizing context, goals, and architecture`
+- **Working tree:** Clean as of 2026-12-11.
 - **PR #1:** Merged into `main`. Latest GitHub status reported successful `Backend verification` and `Frontend verification` checks.
 - **Release status:** Pre-release development. Backend artifact is `0.0.1-SNAPSHOT`; frontend package is `0.0.0`; there is no stable application release tag.
 
@@ -69,7 +69,7 @@ An older charter decision table mentions Spring Authorization Server. The revise
 
 ### Current implementation
 
-The backend has Spring Boot setup and package directories, but most service-desk features and integrations remain design-stage work. The Angular app has the initial SPA scaffold and tests, not the planned ticketing screens and workflows. PostgreSQL, OIDC, Kafka, and the business features should not be assumed to exist in code.
+The backend has only the Spring Boot application bootstrap and a context-load test. It does not yet contain package implementations for ticketing features or integrations. The Angular app has the initial SPA scaffold and starter tests, not the planned ticketing screens and workflows. PostgreSQL, OIDC, Kafka, and the business features should not be assumed to exist in code.
 
 The module-layout ADR defines backend destinations such as `bootstrap`, `directory`, `ticket`, `audit`, `reporting`, and narrowly scoped `shared`. Frontend destinations include `core`, `layout`, `shared/ui`, and `features` such as `dashboard`, `tickets`, `admin`, `audit`, and `profile`.
 
@@ -89,6 +89,8 @@ The module-layout ADR defines backend destinations such as `bootstrap`, `directo
 | CI Node.js | 22.22.3 (Node 22 LTS) |
 
 During the Node setup discussion, the user's PowerShell initially reported Node `22.9.0` and npm `11.5.2`. After installing fnm, the `fnm` command was initially unavailable until the shell PATH was refreshed/initialized. The user then activated fnm and installed Node `26.14.0`, with npm `11.21.3`. CI remains intentionally pinned to Node 22 LTS `22.22.3`.
+
+As of 2026-12-11, the default PowerShell environment reports Node `22.9.0` and npm `11.5.2`. This runtime is below Angular CLI's minimum Node requirement of `22.22.3`; activate a compatible Node version before running frontend build or test commands locally.
 
 ### Angular upgrade decision
 
@@ -216,12 +218,20 @@ npm run test:ci
 
 ### Verification recorded in the chat
 
-- The final Angular 22 production build passed.
-- All three Chrome Headless Jasmine tests passed.
-- A local HTTP probe for the frontend home page passed.
-- The TypeScript compile check passed after TypeScript 6 config adjustments.
+- During the Angular 22 upgrade, the final Angular 22 production build passed in the verified chat session.
+- During that session, all three Chrome Headless Jasmine tests passed.
+- A local HTTP probe for the frontend home page passed in that session.
+- The TypeScript compile check passed after TypeScript 6 configuration adjustments.
 - GitHub Actions reported the backend and frontend PR checks successful.
 - Earlier in the project, local Maven testing was unavailable because the workspace had JDK 17 while the backend requires JDK 21. CI now runs the backend check on JDK 21 and passed.
+
+### Current local verification - 2026-12-11
+
+- Backend `mvnw.cmd package` succeeded on Java 21.0.2 and packaged the Spring Boot JAR.
+- Backend tests passed: 1 test, 0 failures, 0 errors.
+- A clean Maven `clean verify` attempt failed when Maven could not delete an OneDrive-backed `target\generated-sources\annotations` directory; this is a local filesystem issue, not a source-code failure.
+- The current default PowerShell Java command reports Java 17.0.9, while `JAVA_HOME` and Maven test execution use Java 21.0.2. Activate the Java 21 toolchain explicitly when running Java commands outside Maven.
+- Frontend `npm run build` is currently blocked by Node `22.9.0`, which is below Angular CLI's minimum Node requirement of `22.22.3`.
 
 ## 9. Dependency-upgrade and validation notes
 
