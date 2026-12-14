@@ -55,6 +55,17 @@ docker compose ps
 
 Compose reads `.env` automatically from this directory. Keep `.env` local and do not commit it; `.env.example` is the shareable template. Changing `POSTGRES_PASSWORD` after PostgreSQL has initialized does not rotate the existing database user's password. Use `docker compose down` to stop the service while preserving data; removing the named volume deletes the database data.
 
+### Verify the database connection
+
+From `infrastructure/local`, confirm the container is healthy and PostgreSQL accepts connections:
+
+```powershell
+docker compose ps
+docker compose exec postgres pg_isready -U ticketflow -d ticketflow
+```
+
+The container should show `healthy`, and `pg_isready` should report `accepting connections`. To verify with a client, connect from DBeaver using host `127.0.0.1`, port `5432`, database and username `ticketflow`, and the password from `.env`. Use **Test Connection**, then run `SELECT 1;` in the SQL editor.
+
 ## Run locally
 
 Run the backend from PowerShell in one terminal:
