@@ -16,6 +16,7 @@ yarn-error.log*
 **/target/
 
 # IDE
+.openidea/
 .idea/
 *.iml
 .classpath
