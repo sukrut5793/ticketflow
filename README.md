@@ -14,6 +14,7 @@ TicketFlow is a planned single-organization service desk for employees and suppo
 | TypeScript | 6.0.x |
 | RxJS | 7.8.x |
 
+
 The design documents describe a broader target architecture, including PostgreSQL, OIDC identity, and event-driven workflows. These are not all implemented in the current starter applications.
 
 ## Prerequisites
@@ -21,6 +22,7 @@ The design documents describe a broader target architecture, including PostgreSQ
 - JDK 21
 - Node.js 22.22.3 and npm 8 or later
 - A browser for the Angular Karma tests
+- Docker Desktop with Docker Compose
 - Git
 
 Maven is not required separately; use the checked-in Maven Wrapper.
@@ -31,9 +33,27 @@ Maven is not required separately; use the checked-in Maven Wrapper.
 backend/ticketflow-backend/  Spring Boot application and Maven Wrapper
 frontend/                    Angular application and npm lockfile
 contracts/                   Reserved for API/event contracts
-infrastructure/              Reserved for deployment and infrastructure code
+infrastructure/
+  local/                     PostgreSQL Docker Compose service and environment files
+  postgres/init/             Reserved for PostgreSQL initialization scripts
 docs/                        Requirements, architecture, and delivery designs
 ```
+
+## Local PostgreSQL
+
+The local Compose configuration starts PostgreSQL 17.12, bound to `127.0.0.1:5432`, with a named volume for persistent data and a readiness health check. The database and user credentials come from `infrastructure/local/.env`; the service timezone is UTC.
+
+On first use, copy the example and replace its placeholder password with a local-only value:
+
+```powershell
+cd .\infrastructure\local
+Copy-Item .env.example .env
+# Edit .env and set POSTGRES_PASSWORD.
+docker compose up -d
+docker compose ps
+```
+
+Compose reads `.env` automatically from this directory. Keep `.env` local and do not commit it; `.env.example` is the shareable template. Changing `POSTGRES_PASSWORD` after PostgreSQL has initialized does not rotate the existing database user's password. Use `docker compose down` to stop the service while preserving data; removing the named volume deletes the database data.
 
 ## Run locally
 
